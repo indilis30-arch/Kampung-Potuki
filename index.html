@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doa Rosario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-950:#0f2a1f;
+    --green-900:#173d2b;
+    --green-800:#1f5138;
+    --green-700:#2d6a4f;
+    --gold-500:#c8a24a;
+    --gold-400:#d9bc74;
+    --cream-100:#faf6ec;
+    --cream-200:#f2ead6;
+    --ink:#20291f;
+    --serif:'IBM Plex Serif',serif;
+    --sans:'IBM Plex Sans',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    background:var(--cream-100);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---- Header ---- */
+  header.hero{
+    background:radial-gradient(circle at 30% -10%, var(--green-700), var(--green-950) 70%);
+    color:var(--cream-100);
+    padding:38px 20px 30px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(135deg, rgba(200,162,74,0.05) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .cross{
+    width:22px;height:34px;margin:0 auto 14px;position:relative;
+  }
+  .cross::before,.cross::after{
+    content:"";position:absolute;background:var(--gold-400);border-radius:1px;
+  }
+  .cross::before{ width:3px; height:34px; left:9.5px; top:0; }
+  .cross::after{ width:16px; height:3px; left:3px; top:9px; }
+  header.hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px,7vw,40px);
+    margin:0 0 6px;
+    letter-spacing:0.02em;
+  }
+  header.hero p.sub{
+    margin:0;
+    font-size:14px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-400);
+    font-weight:500;
+  }
+
+  /* Today banner */
+  .today-banner{
+    max-width:640px;
+    margin:-18px auto 0;
+    position:relative;
+    z-index:2;
+    background:var(--cream-100);
+    border:1px solid var(--cream-200);
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(15,42,31,0.18);
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .today-banner .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--gold-500);
+    flex-shrink:0;
+  }
+  .today-banner .txt{font-size:14px;line-height:1.5;}
+  .today-banner .txt strong{font-family:var(--serif);font-size:16px;display:block;color:var(--green-900);}
+  .today-banner button{
+    margin-left:auto;
+    background:var(--green-900);
+    color:var(--cream-100);
+    border:none;
+    padding:9px 14px;
+    border-radius:8px;
+    font-family:var(--sans);
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .today-banner button:active{background:var(--green-800);}
+
+  /* ---- Nav ---- */
+  nav.tabs{
+    position:sticky; top:0; z-index:10;
+    background:var(--cream-100);
+    border-bottom:1px solid var(--cream-200);
+    display:flex;
+    overflow-x:auto;
+    padding:0 12px;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs button{
+    background:none;border:none;
+    font-family:var(--sans);
+    font-size:14px; font-weight:500;
+    color:#6b7568;
+    padding:16px 14px 13px;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+    cursor:pointer;
+  }
+  nav.tabs button.active{
+    color:var(--green-900);
+    border-bottom-color:var(--gold-500);
+  }
+
+  main{max-width:640px;margin:0 auto;padding:26px 18px 70px;}
+  section.panel{display:none;}
+  section.panel.active{display:block;}
+
+  h2.section-title{
+    font-family:var(--serif);
+    font-size:22px;
+    color:var(--green-900);
+    margin:6px 0 18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--cream-200);
+  }
+
+  /* ---- Prayer cards ---- */
+  .prayer-card{
+    background:#fff;
+    border:1px solid var(--cream-200);
+    border-radius:12px;
+    padding:18px 18px 16px;
+    margin-bottom:14px;
+  }
+  .prayer-card h3{
+    font-family:var(--serif);
+    font-size:17px;
+    color:var(--green-800);
+    margin:0 0 10px;
+  }
+  .prayer-card p{
+    margin:0 0 10px;
+    line-height:1.75;
+    font-size:15px;
+  }
+  .prayer-card p:last-child{margin-bottom:0;}
+
+  /* ---- Mystery sub-tabs ---- */
+  .mystery-tabs{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .mystery-tabs button{
+    font-family:var(--sans);
+    font-size:12.5px; font-weight:500;
+    background:var(--cream-200);
+    color:var(--green-900);
+    border:1px solid transparent;
+    border-radius:9px;
+    padding:10px 4px;
+    cursor:pointer;
+    line-height:1.3;
+  }
+  .mystery-tabs button.active{
+    background:var(--green-900);
+    color:var(--cream-100);
+  }
+  .mystery-days{
+    font-size:12.5px;
+    color:#6b7568;
+    margin:-8px 0 16px;
+    letter-spacing:0.03em;
+  }
+
+  /* Bead progress */
+  .beads{
+    display:flex;
+    gap:8px;
+    margin:0 0 18px;
+    padding:12px;
+    background:var(--green-950);
+    border-radius:12px;
+    justify-content:center;
+  }
+  .bead{
+    width:13px;height:13px;border-radius:50%;
+    background:rgba(250,246,236,0.18);
+    border:1px solid rgba(200,162,74,0.35);
+    cursor:pointer;
+    transition:background .2s;
+  }
+  .bead.done{background:var(--gold-500);border-color:var(--gold-500);}
+
+  .mystery-item{display:none;}
+  .mystery-item.active{display:block;}
+  .mystery-item .scripture{
+    font-family:var(--serif);
+    font-style:italic;
+    color:#3a4a3a;
+    border-left:3px solid var(--gold-500);
+    padding-left:14px;
+    margin:0 0 14px;
+    line-height:1.75;
+    font-size:15px;
+  }
+  .decade-nav{
+    display:flex;
+    justify-content:space-between;
+    margin-top:16px;
+    gap:10px;
+  }
+  .decade-nav button{
+    flex:1;
+    background:var(--cream-200);
+    border:none;
+    border-radius:9px;
+    padding:11px;
+    font-family:var(--sans);
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--green-900);
+    cursor:pointer;
+  }
+  .decade-nav button:disabled{opacity:0.35;}
+
+  /* Hymns */
+  .hymn-search{
+    width:100%;
+    font-family:var(--sans);
+    font-size:15px;
+    padding:12px 14px;
+    border:1px solid var(--cream-200);
+    border-radius:10px;
+    background:#fff;
+    color:var(--ink);
+    margin-bottom:20px;
+  }
+  .hymn-search:focus{outline:2px solid var(--gold-500);outline-offset:1px;}
+  .hymn-empty{
+    text-align:center;
+    color:#8a9186;
+    font-size:14px;
+    padding:20px 0;
+  }
+  h3.hymn-group-title{
+    font-family:var(--serif);
+    font-size:16px;
+    font-weight:600;
+    color:var(--green-800);
+    margin:26px 0 12px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--cream-200);
+  }
+  h3.hymn-group-title:first-child{margin-top:0;}
+  .hymn-tag{
+    font-family:var(--sans);
+    font-size:11px;
+    font-weight:500;
+    color:var(--gold-500);
+    background:var(--green-950);
+    padding:3px 8px;
+    border-radius:20px;
+    margin-left:10px;
+    white-space:nowrap;
+  }
+  details.hymn{
+    background:#fff;
+    border:1px solid var(--cream-200);
+    border-radius:12px;
+    margin-bottom:12px;
+    overflow:hidden;
+  }
+  details.hymn summary{
+    font-family:var(--serif);
+    font-size:16px;
+    color:var(--green-800);
+    padding:16px 18px;
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  details.hymn summary::-webkit-details-marker{display:none;}
+  details.hymn summary::after{
+    content:"+";
+    font-size:20px;
+    color:var(--gold-500);
+    font-family:var(--sans);
+  }
+  details.hymn[open] summary::after{content:"–";}
+  details.hymn .hymn-body{
+    padding:0 18px 18px;
+    white-space:pre-line;
+    line-height:1.9;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+
+  footer{
+    text-align:center;
+    padding:26px 18px 50px;
+    font-size:12.5px;
+    color:#8a9186;
+  }
+
+  /* ---- Theme toggle bar ---- */
+  .theme-bar{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding:10px 16px;
+    background:var(--green-950);
+  }
+  .theme-toggle{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:1px solid rgba(250,246,236,0.18);
+    background:rgba(250,246,236,0.08);
+    color:var(--cream-100);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .theme-toggle svg{width:16px;height:16px;}
+  .icon-moon{display:block;}
+  .icon-sun{display:none;}
+  html[data-theme="dark"] .icon-moon{display:none;}
+  html[data-theme="dark"] .icon-sun{display:block;}
+
+  /* ---- Night mode ---- */
+  html[data-theme="dark"] body{background:#12181a;color:#e9e7df;}
+  html[data-theme="dark"]{
+    --cream-100:#1b241f;
+    --cream-200:#26312a;
+    --ink:#e9e7df;
+  }
+  html[data-theme="dark"] .prayer-card,
+  html[data-theme="dark"] details.hymn{
+    background:#1c2620;
+    border-color:#2c3830;
+  }
+  html[data-theme="dark"] .mystery-tabs button,
+  html[data-theme="dark"] .decade-nav button{
+    background:#26312a;
+    color:#e9e7df;
+  }
+  html[data-theme="dark"] .mystery-tabs button.active{
+    background:var(--green-900);
+    color:var(--cream-100);
+  }
+  html[data-theme="dark"] .hymn-search,
+  html[data-theme="dark"] input{
+    background:#1c2620;
+    color:#e9e7df;
+    border-color:#2c3830;
+  }
+  html[data-theme="dark"] nav.tabs{
+    background:#12181a;
+    border-color:#2c3830;
+  }
+  html[data-theme="dark"] nav.tabs button{color:#9aa89e;}
+  html[data-theme="dark"] nav.tabs button.active{color:var(--gold-400);}
+  html[data-theme="dark"] .scripture{color:#c7cfc4;}
+  html[data-theme="dark"] .hymn-tag{background:#26312a;color:#dabf7c;}
+  html[data-theme="dark"] h3.hymn-group-title{color:var(--gold-400);}
+  html[data-theme="dark"] footer{color:#7d857a;}
+</style>
+</head>
+<body>
+
+<div class="theme-bar">
+  <button class="theme-toggle" id="theme-toggle" aria-label="Tukar mod malam">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+</div>
+
+<header class="hero">
+  <div class="cross"></div>
+  <h1>Doa Rosario</h1>
+  <p class="sub">Kampung Potuki</p>
+</header>
+
+<div class="today-banner">
+  <div class="dot"></div>
+  <div class="txt">
+    <strong id="today-label">Memuatkan...</strong>
+    <span id="today-desc"></span>
+  </div>
+  <button id="today-btn">Mula Doa</button>
+</div>
+
+<nav class="tabs">
+  <button data-tab="pembukaan" class="active">Pembukaan</button>
+  <button data-tab="peristiwa">Peristiwa</button>
+  <button data-tab="penutup">Penutup</button>
+  <button data-tab="lagu">Lagu-Lagu</button>
+</nav>
+
+<main>
+
+  <!-- ================= PEMBUKAAN ================= -->
+  <section class="panel active" id="panel-pembukaan">
+    <h2 class="section-title">Doa Pembukaan</h2>
+
+    <div class="prayer-card">
+      <h3>+ Tanda Salib</h3>
+      <p>Dalam nama Bapa, dan Putra, dan Roh Kudus. Amin.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Doa Syahadat</h3>
+      <p>Aku percaya akan satu Allah, Bapa yang Maha Kuasa, Pencipta langit dan bumi dan segala sesuatu yang kelihatan dan tak kelihatan.</p>
+      <p>Dan akan Tuhan Yesus Kristus, Putra Allah yang Tunggal, Ia lahir dari Bapa sebelum segala abad. Allah dari Allah, terang dari terang. Allah benar dari Allah benar. Ia dilahirkan, bukan dijadikan, sehakekat dengan Bapa, segala sesuatu dijadikan oleh-Nya.</p>
+      <p>Ia turun dari sorga untuk kita manusia, dan untuk keselamatan kita, dan Ia menjadi daging oleh Roh Kudus dari Perawan Maria dan menjadi manusia.</p>
+      <p>Ia pun disalibkan untuk kita waktu Pontius Pilatus. Ia wafat kesengsaraan dan dimakamkan. Pada hari ketiga Ia bangkit, menurut Kitab Suci. Ia naik ke sorga, duduk di sisi kanan Bapa. Ia akan kembali dengan mulia, mengadili orang yang hidup dan yang mati; Kerajaan-Nya takkan berakhir.</p>
+      <p>Aku percaya akan Roh Kudus, Ia Tuhan yang menghidupkan; Ia berasal dari Bapa (dan Putra), yang serta Bapa dan Putra, disembah dan dimuliakan. Ia bersabda dengan perantaraan para nabi.</p>
+      <p>Aku percaya akan Gereja yang satu, kudus, katolik dan apostolik. Aku mengakui satu pembaptisan akan penghapusan dosa. Aku menantikan kebangkitan orang mati, dan kehidupan di akhirat. Amin.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Bapa Kami</h3>
+      <p>Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu, jadilah kehendak-Mu, di atas bumi seperti di dalam surga.</p>
+      <p>Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam percobaan, tetapi bebaskanlah kami dari yang jahat. Amin.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Salam Maria</h3>
+      <p>Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita dan terpujilah buah tubuhmu, Yesus.</p>
+      <p>Santa Maria, Bunda Allah, doakanlah kami yang berdosa ini sekarang dan sewaktu kami mati. Amin.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Kemuliaan kepada Bapa</h3>
+      <p>Kemuliaan kepada Bapa, Putera dan Roh Kudus. Seperti pada permulaan, sekarang, selalu dan sepanjang segala abad. Amin.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Ya Yesusku</h3>
+      <p>Ya Yesusku, ampunilah dosa-dosa kami, selamatkanlah kami dari api neraka, dan bawalah semua roh ke syurga, terutama sekali mereka yang lebih memerlukan belas kasihan-Mu. Amin.</p>
+    </div>
+  </section>
+
+  <!-- ================= PERISTIWA ================= -->
+  <section class="panel" id="panel-peristiwa">
+    <h2 class="section-title">Peristiwa Rosario</h2>
+
+    <div class="mystery-tabs">
+      <button data-mystery="gembira" class="active">Gembira</button>
+      <button data-mystery="terang">Terang</button>
+      <button data-mystery="sedih">Sedih</button>
+      <button data-mystery="mulia">Mulia</button>
+    </div>
+    <p class="mystery-days" id="mystery-days-label">Isnin &amp; Sabtu</p>
+
+    <div class="beads" id="beads"></div>
+
+    <div id="mystery-items"></div>
+
+    <div class="decade-nav">
+      <button id="prev-decade">← Sebelum</button>
+      <button id="next-decade">Seterusnya →</button>
+    </div>
+  </section>
+
+  <!-- ================= PENUTUP ================= -->
+  <section class="panel" id="panel-penutup">
+    <h2 class="section-title">Doa Penutup</h2>
+
+    <div class="prayer-card">
+      <h3>Salam Ya Ratu</h3>
+      <p>Salam Ratu yang kudus, ibu pengasihan, salam kehidupan kami, kemanisan kami dan harapan kami. Kepada-Mu kami berseru di dalam keadaan sengsara anak-anak Hawa yang terbuang. Kepada-Mu kami mengeluh, meratap dan menangis di dalam lembah air mata ini.</p>
+      <p>Palingkanlah, penolong yang sungguh mulia, mata pengasihan-Mu terhadap kami, dan selepas pembuangan kami ini, perlihatkanlah kami Buah Tubuh-Mu yang kudus, Yesus. Ya Rahim, ya menyintai, ya Perawan Maria yang manis. Amin.</p>
+      <p><strong>P:</strong> Doakanlah kami, ya Santa Bonda Allah yang suci.<br>
+      <strong>U:</strong> Supaya kami layak menerima janji-janji Kristus.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Doa kepada Santo Yusuf</h3>
+      <p>Salam, Penjaga Sang Penebus, Mempelai Santa Perawan Maria. Kepadamu, Allah mempercayakan Putera-Nya yang Tunggal. Di dalam dirimu, Maria menaruh kepercayaannya. Bersamamu, Kristus menjadi manusia.</p>
+      <p>Santo Yusuf, perlihatkanlah dirimu kepada kami sebagai seorang bapa, dan bimbinglah kami di jalan kehidupan. Perolehkan bagi kami rahmat, belas kasih, dan keberanian, serta lindungi kami dari setiap kejahatan. Amin.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Marilah Berdoa</h3>
+      <p>Ya Allah, kerana hidup, wafat dan kebangkitan Putera-Mu, kami telah memperolehi keselamatan abadi. Kami mohon agar kami dapat merenungkan misteri-misteri suci dalam Doa Rosario dengan hati yang terbuka pada rahmat-Mu, supaya kami dapat mengamalkan pesan-pesan yang tercantum di dalamnya, dan memperolehi apa yang dijanjikan oleh Ratu Rosario, Bonda Tuhan kami, Yesus Kristus. Amin.</p>
+    </div>
+
+    <div class="prayer-card">
+      <h3>Penutup</h3>
+      <p><strong>P:</strong> Dalam nama Bapa dan Putera dan Roh Kudus.<br>
+      <strong>U:</strong> Amin.</p>
+      <p><strong>P:</strong> Dengan demikian, Doa Rosario kita telah selesai.<br>
+      <strong>U:</strong> Syukur kepada Allah.</p>
+    </div>
+  </section>
+
+  <!-- ================= LAGU ================= -->
+  <section class="panel" id="panel-lagu">
+    <h2 class="section-title">Lagu-Lagu</h2>
+    <input type="search" id="hymn-search" class="hymn-search" placeholder="Cari lagu ikut tajuk...">
+    <div id="hymn-groups"></div>
+    <p id="hymn-empty" class="hymn-empty" style="display:none;">Tiada lagu dijumpai.</p>
+  </section>
+
+</main>
+
+<footer>Doa Rosario &middot; Kampung Potuki</footer>
+
+<script>
+/* ---------------- Data ---------------- */
+const mysteries = {
+  gembira: {
+    label: "Peristiwa Gembira",
+    days: "Isnin & Sabtu",
+    dayNums: [1,6],
+    items: [
+      { title:"1. Maria menerima kabar gembira dari Malaikat Gabriel.",
+        scripture:"“Salam, hai engkau yang dikaruniai, Tuhan menyertai engkau; jangan takut, hai Maria, sebab engkau beroleh kasih karunia di hadapan Allah. Sesungguhnya engkau akan mengandung dan melahirkan seorang anak laki-laki dan hendaklah engkau menamai Dia Yesus.”",
+        prayer:"Bapa, jika Engkau bersabda maka semuanya terjadi. Bersabdalah, ya Bapa, aku ini hamba-Mu, terjadilah padaku menurut kehendak-Mu." },
+      { title:"2. Maria mengunjungi Elisabet, saudarinya.",
+        scripture:"“Diberkatilah engkau di antara semua perempuan dan diberkatilah buah rahimmu. Siapakah aku ini sampai ibu Tuhanku datang mengunjungi aku?”",
+        prayer:"Bapa, hatiku memuliakan Dikau dan jiwaku bersorak-sorai kerana Engkau Allah penuh kasih. Engkau menciptakan dan memelihara kami, anak-anak-Mu." },
+      { title:"3. Yesus dilahirkan di Betlehem.",
+        scripture:"“Maria melahirkan seorang anak laki-laki, lalu dibungkusnya dengan kain lampin dan dibaringkannya di dalam palungan, kerana tidak ada tempat bagi mereka di rumah penginapan.” (Luk 2:7)",
+        prayer:"Bapa, kami bersyukur kerana Engkau telah merelakan Putera-Mu menjadi manusia demi menebus dan mengampuni dosa-dosa kami. Jadikanlah kami layak menjadi anak-anak-Mu." },
+      { title:"4. Yesus dipersembahkan di Bait Allah.",
+        scripture:"“Sesungguhnya Anak ini ditentukan untuk menjatuhkan atau membangkitkan banyak orang di Israel dan untuk menjadi suatu tanda yang menimbulkan perbantahan. Kelak suatu pedang akan menembus jiwamu sendiri.” (Luk 2:34-35)",
+        prayer:"Bapa, kami mempersembahkan segenap diri kami kepada-Mu. Terimalah kami sebagai persembahan yang layak, demi jasa Putera-Mu, Juruselamat kami." },
+      { title:"5. Yesus diketemukan di Bait Allah.",
+        scripture:"“Mengapa kamu mencari Aku? Tidakkah kamu tahu, bahwa Aku harus berada di dalam Rumah Bapa-Ku?” Tetapi mereka tidak mengerti apa yang dikatakan-Nya kepada mereka. (Luk 2:49-50)",
+        prayer:"Bapa, Putera-Mu sepenuhnya hidup demi kemuliaan-Mu dan keselamatan kami. Bentuklah kami menjadi serupa dengan Putera-Mu." }
+    ]
+  },
+  terang: {
+    label: "Peristiwa Terang",
+    days: "Khamis",
+    dayNums: [4],
+    items: [
+      { title:"1. Yesus dibaptis di Sungai Yordan.",
+        scripture:"Sesudah dibaptis, Yesus segera keluar dari air dan pada waktu itu juga langit terbuka dan Ia melihat Roh Allah seperti burung merpati turun ke atas-Nya, lalu terdengarlah suara dari surga yang mengatakan, “Inilah Anak-Ku yang terkasih, kepada-Nyalah Aku berkenan.” (Mat 3:16-17)",
+        prayer:"Bapa, kami pun Engkau beri misi sebagai anak-Mu dan pengikut Yesus. Buatlah kami menerima tugas itu dengan hati terbuka dan penuh suka cita." },
+      { title:"2. Yesus menyatakan Diri-Nya dalam pesta pernikahan di Kana.",
+        scripture:"Hal itu dilakukan Yesus sebagai yang pertama dari tanda-tanda-Nya dan dengan itu Ia telah menyatakan kemuliaan-Nya, dan murid-murid-Nya percaya kepada-Nya. (Yoh 2:11)",
+        prayer:"Bapa, tolonglah kami mampu menghadapi setiap masalah hidup ini dengan tenang sambil mengandalkan kasih-Mu kepada kami." },
+      { title:"3. Yesus mewartakan Kerajaan Allah dan menyerukan pertobatan.",
+        scripture:"“Bertobatlah, sebab kerajaan surga sudah dekat!” Yesus pun berkeliling di seluruh Galilea; Ia mengajar dalam rumah-rumah ibadat dan memberitakan Injil kerajaan surga serta menyembuhkan orang-orang di antara bangsa itu. (Mat 4:17,23)",
+        prayer:"Bapa, pertobatkanlah kami. Ampunilah dosa kami. Jadikanlah kami mampu mengampuni orang yang telah menyakiti kami." },
+      { title:"4. Yesus menampakkan kemuliaan-Nya; Yesus berubah rupa di sebuah gunung yang tinggi.",
+        scripture:"Wajah-Nya bercahaya seperti matahari. Allah bersabda kepada ketiga rasul Yesus, “Inilah Anak-Ku yang terkasih, kepada-Nyalah Aku berkenan, dengarkanlah Dia.” (Mat 17:2,5)",
+        prayer:"Bapa, ajarlah kami mendengarkan Yesus dan sepenuhnya menerima ajaran-Nya. Izinkanlah kami semakin mengenal Dia, terutama dalam sengsara-Nya." },
+      { title:"5. Yesus menetapkan Ekaristi.",
+        scripture:"Yesus mengambil roti, mengucap syukur, memecah-mecahkannya lalu memberikannya kepada mereka dan berkata, “Ambillah, inilah tubuh-Ku.” Sesudah itu Ia mengambil cawan, mengucap syukur lalu memberikannya kepada mereka. Ia berkata, “Inilah darah-Ku yang ditumpahkan bagi banyak orang.” (Mrk 14:22-24)",
+        prayer:"Bapa, sucikan dan kuduskanlah kami pada saat kami menerima Tubuh dan Darah Putera-Mu yang terkasih; pakailah kami sekehendak-Mu." }
+    ]
+  },
+  sedih: {
+    label: "Peristiwa Sedih",
+    days: "Selasa & Jumaat",
+    dayNums: [2,5],
+    items: [
+      { title:"1. Yesus berdoa kepada Bapa-Nya dalam sakratul maut.",
+        scripture:"“Ya Bapa-Ku, jikalau Engkau berkenan, ambilah cawan ini dari hadapan-Ku, tetapi janganlah menurut kehendak-Ku, melainkan kehendak-Mu yang terjadi.” (Mat 26:39)",
+        prayer:"Bapa, ajarilah kami selalu mengikuti kehendak-Mu. Pada saat kami dicubai, Engkau pasti menyertai kami sebagai Bapa, kerana Engkau sangat menyayangi kami." },
+      { title:"2. Yesus didera.",
+        scripture:"Mereka memukul kepala-Nya dengan buluh, dan meludahi-Nya dan berlutut menyembah-Nya. Sesudah mengolok-olokkan Dia, mereka menanggalkan jubah ungu yang dipakai-Nya dan mengenakan lagi pakaian-Nya kepada-Nya. (Mrk 15:19-20a)",
+        prayer:"Bapa, berilah kami rahmat untuk selalu mengingat sengsara-Mu, agar kami dapat berdiri teguh dan memikul salib dengan kasih." },
+      { title:"3. Yesus dimahkotai duri.",
+        scripture:"Mereka menganyam sebuah mahkota duri dan menaruhnya di atas kepala-Nya. Kemudian mereka mulai memberi hormat kepada-Nya, katanya, “Salam, hai raja orang Yahudi!” (Mrk 15:17-18)",
+        prayer:"Bapa, Putera-Mu dimahkotai duri, tetapi Ia tidak pernah membenci algojo-Nya. Ajarlah kami mengampuni dan memberkati sesama kami." },
+      { title:"4. Yesus memanggul salib ke Gunung Kalvari.",
+        scripture:"Sambil memikul salib-Nya, Ia pergi keluar ke tempat yang bernama Tempat Tengkorak, yang dalam bahasa Ibrani disebut Golgota. (Yoh 19:16b)",
+        prayer:"Bapa, ajarilah kami memikul salib kehidupan ini tanpa mengeluh dengan penuh iman, supaya kami sungguh serupa dengan Yesus, Putera-Mu sendiri." },
+      { title:"5. Yesus wafat di salib.",
+        scripture:"Yesus berseru dengan suara nyaring, “Ya Bapa, ke dalam tangan-Mu, Ku serahkan nyawa-Ku.” Sesudah berkata demikian Ia menyerahkan nyawa-Nya. (Luk 23:46)",
+        prayer:"Bapa, hadirlah dekat kami bersama Putra dan Roh-Mu pada saat kami menghadapi kematian, dan terimalah kami dalam kerajaan kasih-Mu yang kekal." }
+    ]
+  },
+  mulia: {
+    label: "Peristiwa Mulia",
+    days: "Rabu & Ahad",
+    dayNums: [3,0],
+    items: [
+      { title:"1. Yesus bangkit dari kematian.",
+        scripture:"Malaikat itu berkata, “Janganlah kamu takut, sebab aku tahu kamu mencari Yesus yang disalibkan itu. Ia tidak ada di sini, sebab Ia telah bangkit, sama seperti yang telah dikatakan-Nya.” (Mat 28:5-6)",
+        prayer:"Bapa, mampukanlah kami melanjutkan misi Putra-Mu iaitu memberitakan Injil kepada semua orang agar kerajaan-Mu menjadi nyata di bumi ini." },
+      { title:"2. Yesus naik ke surga.",
+        scripture:"Sesudah Ia mengatakan demikian, Ia diangkat ke surga disaksikan oleh mereka, dan awan menutup-Nya dari pandangan mereka. “Hai orang Galilea, mengapa kamu berdiri melihat ke langit? Yesus ini, yang diangkat ke surga meninggalkan kamu, akan kembali dengan cara yang sama seperti kamu lihat Dia naik ke surga.” (Kis 1:9-11)",
+        prayer:"Bapa, Engkau tumpuan hidup dan harapan kami. Tanamkanlah dalam diri kami keyakinan bahawa Engkau menyertai kami selalu hingga akhir zaman." },
+      { title:"3. Roh Kudus turun atas para rasul.",
+        scripture:"Tiba-tiba terdengarlah bunyi dari langit seperti tiupan angin keras yang memenuhi seluruh rumah, di mana mereka duduk… lalu mereka semua dipenuhi Roh Kudus, dan mulai berbicara dalam bahasa lain, seperti yang diberikan oleh Roh itu kepada mereka untuk dikatakan. (Kis 2:2,4)",
+        prayer:"Bapa, semoga Roh Kudus-Mu membimbing hidup kami dalam kasih dan kebenaran-Mu, serta menjadikan kami layak di hadapan-Mu." },
+      { title:"4. Maria diangkat ke surga.",
+        scripture:"Jikalau kita percaya, bahawa Yesus telah mati dan telah bangkit, maka kita percaya juga bahawa dengan perantaraan Yesus, Allah akan mengumpulkan bersama-sama dengan Dia, mereka yang telah meninggal. Sesudah itu kita yang hidup, yang masih tinggal, akan diangkat bersama-sama dengan mereka dalam awan menyongsong Tuhan di angkasa. Demikianlah kita akan selama-lamanya bersama-sama dengan Tuhan. (1 Tes 4:14,17)",
+        prayer:"Bapa, berilah kami iman yang hidup, dan jadikanlah kami saksi-Mu di hadapan sesama kami." },
+      { title:"5. Maria dimahkotai di surga.",
+        scripture:"Tampaklah suatu tanda besar di langit; seorang perempuan berselubungkan matahari, dengan bulan di bawah kakinya dan sebuah mahkota dari dua belas bintang di atas kepalanya. (Why 12:1)",
+        prayer:"Bapa, satu-satunya sumber kasih sejati, kobarkanlah dalam diri kami semangat kasih-Mu kepada Bunda Putera-Mu sebab kami memandangnya sebagai teladan pengikut Yesus." }
+    ]
+  }
+};
+
+const hymnsRosario = [
+  { title:"Mengasih Maria", body:
+`Mangasih Maria kerinduanku
+Berhamba padanya janjian teguh
+Aku mau menambah kemuliaanMu
+Kini dan selalu niatku sungguh
+
+Maria pemurah dan ratu besar
+Terima kiranya citaku benar
+Engkaulah bundaku aku anakmu
+Yang suka dipandang harta milikmu
+
+Mengingat selalu kebajikanMu
+Menirunya juga niat hatiku
+Tak kita bercerai di medan perang
+Sehingga bersama kita kan menang` },
+
+  { title:"Haahangai Tataakas", body:
+`Haahangai tataakas oi Tina taazou
+Tuhan za nosusu mantad no diau
+Noontok zikoi tanak nu do kosusaan
+Id koginavaan nu zikoi humansan
+
+Ave, Ave, Ave Maria
+Ave, Ave, Ave Maria
+
+Kaansau motuu doiti zikoi no touvi
+Sabap oimbazat no do logon ngaavi
+Isai-sai migit po do kotumbazaan
+Id kosianan nu zikoi humansan
+
+Ave, Ave, Ave Maria
+Ave, Ave, Ave Maria` },
+
+  { title:"Tetap Cinta Yesus", body:
+`Ku mau cinta Yesus selamanya
+Ku mau cinta Yesus selamanya
+Meskipun badai silih berganti dalam hidupku
+Ku tetap cinta Yesus selamanya
+
+Ya Abba Bapa ini aku anak-Mu
+Layakkanlah seluruh hidupku
+Ya Abba Bapa ini aku anak-Mu
+Pakailah sesuai dengan rencana-Mu
+
+Ku mau cinta Yesus selamanya
+Ku mau cinta Yesus selamanya
+Meskipun badai silih berganti dalam hidupku
+Ku tetap cinta Yesus selamanya
+
+Ya Abba Bapa ini aku anak-Mu
+Layakkanlah seluruh hidupku
+Ya Abba Bapa ini aku anak-Mu
+Pakailah sesuai dengan rencana-Mu` },
+
+  { title:"Tina Do Koupusan", body:
+`Maria Tina za do koupusan
+Sambayangai zikoi ih anak nu
+Kada do koinsodu mantad Tuhan
+Kada do koinsodu mantad diau
+
+Oi Maria oi Tina za
+Kada zikoi diau insudai
+Gisom no ma do soumul-umul
+Masi id koginavaan nu
+
+Ontok do kalavong koposizon
+Ontok do oikatan ponginaman
+Oi Maria Tina do koupusan
+Zikoi ih anak nu, tuhungo
+
+Ovito zikoi no do minsomok
+Kumaa di Jesus ih Tuhan za
+Pavakaso kotumbazaan dagai
+Tumanud di Jesus ih Tuhan za` },
+
+  { title:"Raani Do Surga", body:
+`Raani do surga oi Tina
+Miad ih tanak Nu doiti
+Pointanga zou di tosusa
+Logon mongimbazat nogi
+
+Tina do Kristus, tuhungo
+Sambayangai zou kopizo
+Avasi ko om atakas
+Tuhun kidouso ih zikoi
+
+Aiso do guno tahakas
+Kaansau nopo, nung sompoipoi
+Sabap ingato Tina ku
+Do au kaansau ih tanakNu
+
+Koikot zou mogimpapatai
+Om potuubung do kinoingan
+Ingato zou kada hiivai
+Nung songuhun isai kataan
+
+Tina do Kristus, tuhungo
+Id surga izou ovito` },
+
+  { title:"Hidup Adalah Kesempatan", body:
+`Hidup ini adalah kesempatan
+Hidup ini untuk melayani Tuhan
+Jangan sia-siakan waktu yang Tuhan bri (2X)
+
+Hidup ini harus jadi berkat
+Oh Tuhan pakailah hidupku
+Selagi aku masih kuat
+
+Bila saatnya nanti (2X)
+Ku tak berdaya lagi
+Hidup ini sudah jadi berkat` }
+];
+
+const hymnsPujian = [
+  { title: "Sentuh Hatiku", tag: "Pujian & Penyembahan", body: `Betapa ku mencintai segala yang tlah terjadi
+Tak pernah sendiri jalani hidup ini selalu menyertai
+
+Betapa ku menyadari di dalam hidupku ini
+Kau selalu memberi rancangan terbaik oleh karena kasih
+
+Reff:
+Bapa sentuh hatiku ubah hidupku menjadi yang baru
+Bagai emas yang murni Kau membentuk bejana hatiku
+Bapa ajarku mengerti sebuah kasih yang selalu memberi
+Bagai air mengalir yang tiada pernah berhenti
+
+Jalan-Mu tak terselami
+Oleh setiap hati kami
+Namun satu hal yang kupercaya
+Ada rencana yang indah
+
+Tiada terduga kasih-Mu
+Heran besar bagiku
+Arti kehadiran-Mu slalu
+Nyata didalam hidupku
+
+Reff:
+Penyertaan-Mu sempurna rancangan-Mu penuh damai
+Aman dan sejahtera walau di tengah badai
+Inginku slalu bersama rasakan keindahan
+Arti kehadiran-Mu Tuhan` },
+  { title: "Bagi Tuhan Tak Ada Yang Mustahil", tag: "Pujian & Penyembahan", body: `Ku yakin saat Kau berfirman
+Ku menang saat Kau bertindak
+Hidupku hanya ditentukan oleh perkataan-Mu
+
+Ku aman karna Kau menjaga
+Ku kuat karna Kau menopang
+Hidupku hanya ditentukan oleh kuasa-Mu
+
+Reff:
+Bagi Tuhan tak ada yang mustahil
+Bagi Tuhan tak ada yang tak mungkin
+Mujizat-Nya disediakan bagiku
+Ku diangkat dan dipulihkan-Nya` },
+  { title: "Aku Diberkati", tag: "Pujian", body: `Aku diberkati
+Sepanjang hidupku diberkati
+Bila waktu pagi hari
+Siang berganti malam
+Aku diberkati` },
+  { title: "Aku Jalan Kebenaran", tag: "Pujian", body: `Aku jalan kebenaran dan jalan kehidupan
+Itu yang Yesus katakan
+Aku percaya a...a...min
+Di dalam namanya ada kes'lamatan kekal
+
+Glory halleluya 4x
+Di dalam namanya ada kes'lamatan kekal` },
+  { title: "Allah Itu Baik", tag: "Pujian", body: `Allah itu baik, sungguh baik bagiku
+Ditunjukkan-Nya kasih setia-Nya
+Dia menyediakan yang kuperlukan
+Menyatakan kebaikan, menyatakan kebaikan
+Menyatakan kebaikan-Nya padaku
+
+Reff:
+Kasih setia-Nya tak pernah berubah
+Dulu s'karang dan s'lamanya
+Ajaiblah kuasa dalam nama-Nya
+Yesusku luar biasa` },
+  { title: "Aku Percaya", tag: "Penyembahan", body: `Tiada yang seperti engkau
+Begitu mengasihiku
+Kau Tuhan sanggup menjawab
+Semua seru doaku
+
+Tiada yang seperti engkau
+Begitu mengasihiku
+Kau Tuhan sanggup melawat
+Seluruh kehidupanku
+
+Reff:
+Aku percaya, tuhanku ajaib
+Kau turun tangan memulihkanku
+Aku percaya, tuhanku dahsyat
+Kau turun tangan memberkatiku
+(kau turun tangan menyembuhkanku)` },
+  { title: "Allah Sanggup", tag: "Pujian", body: `Apa yang tak pernah dilihat mata
+Dan tak pernah didengar telinga
+Yang tak pernah timbul di dalam hati
+Semua disediakan bagi yang mengasihi dia
+
+Reff:
+Allah sanggup melakukan segala perkara
+Dulu, s'karang dan s'lamanya
+Kuasanya tidak berubah (2x)` },
+  { title: "Bagaikan Bejana", tag: "Penyembahan", body: `Bagaikan bejana siap dibentuk
+Demikian hidupku ditangan-Mu
+Dengan urapan kuasa roh-Mu
+Ku dibaharui selalu
+
+Jadikan ku alat dalam rumah-Mu
+Inilah hidupku di tangan-Mu
+Bentuklah s'turut kehendak-Mu
+Pakailah sesuai rencana-Mu
+
+Ku mau s'perti-Mu Yesus
+Disempurnakan selalu
+Dalam segenap jalanku
+Memuliakan nama-Mu` },
+  { title: "Dengan Sayap-Mu", tag: "Penyembahan", body: `Firman-Mu berkata kau besertaku
+Maka kuat roh dan jiwaku
+Tangan-Mu Tuhan s'lalu kunantikan
+Di setiap langkah ku percaya
+
+Reff:
+Dengan sayap-Mu ku akan terbang tinggi
+Di tengah badai hidup ku tak menyerah
+Kau kekuatan dan perlindungan bagiku
+
+Pertolonganku di tempat maha tinggi
+Ku mengangkat tanganku, aku berserah
+Kau kunantikan, kau yang ku sembah
+Yesusku, rajaku` },
+  { title: "Dengan-Mu Tuhan", tag: "Pujian", body: `Tak pernah 'ku ragu akan kesetiaan-Mu
+Kau pegang hidupku
+Sepenuh jiwaku 'ku yakin dan percaya
+Kau tuntun langkahku
+
+Yesus kaulah raja dalam hidupku
+Berkuasa berjaya untuk s'lamanya
+
+Hanya kau Tuhan sumber kekuatan
+Kuasa-Mu tercurah bagiku s'nantiasa
+Dengan-Mu Tuhan 'ku 'kan berjalan
+Dari kemuliaan sampai kemuliaan
+S'lamanya` },
+  { title: "Dari Pulau dan Benua", tag: "Pujian", body: `Dari pulau dan benua
+Terdengar selalu t'rus
+Lagu pujian semua
+Bagi nama penebus
+
+Glo---ria, muliakan Tuhan
+Glo---ria, in exelsis deo
+Glo---ria, muliakan Tuhan
+Glo---ria, in exelsis deo
+
+Tinggi tinggi dalam surga
+Tent'ra Tuhan yang kudus
+Tak lelah menyanyi juga
+Di hadapan penebus
+
+Laskar Tuhan yang perkasa
+Tinggikan panglimanya
+Pujian surga dan dunia
+S'mua diterima-Nya` },
+  { title: "Bila Roh Allah Ada di Dalamku", tag: "Pujian", body: `Bila roh Allah ada
+Di dalamku
+Kukan menari
+S'perti daud menari (2x)
+
+Reff:
+Kukan menari (3x)
+S'perti daud menari
+Kukan menari (3x)
+S'perti daud menari` },
+  { title: "Besar Anugrah-Mu", tag: "Penyembahan", body: `'ku ada sebagaimana 'ku ada
+Berdiri menghadap tahta-Mu Bapa
+Semua kar'na anug'rah-Mu
+Yang t'lah s'lamatkanku
+
+'ku hidup dalam s'gala kelimpahan
+'ku layak untuk melayani Tuhan
+Semua kar'na anug'rah-Mu
+Tercurah bagiku
+
+Reff:
+Besar anug'rah-Mu
+Berlimpah kasih-Mu
+Semakin hari, s'makin bertambah
+Besar anug'rah-Mu` },
+  { title: "Bersyukurlah", tag: "Pujian", body: `Datanglah ke bait-Nya dengan hati bersyukur
+Ke dalam pelataran-Nya dengan hati bersuka
+Rasakan dan lihatlah betapa baiknya Tuhan
+Bagi yang berlindung pada-Nya
+Akan bersorak-sorai, akan bersorak-sorai
+
+Reff:
+Bersyukurlah kepada Tuhan sebab ia baik
+Bahwasanya 'tuk selamanya kasih setia-Nya
+Bersyukurlah kepada Tuhan sebab ia baik
+Bahwasanya 'tuk selamanya kasih setia-Nya` },
+  { title: "Berkat Anak Cucu", tag: "Pujian", body: `Begitu besar kasih Allah pada kita
+Diberkatilah anak cucu kita di mana-mana
+Tuhan mengubah miskin dan menjadikan kaya
+Dia merendahkan dan meninggikan juga
+
+Reff:
+Berbahagialah bagi orang yang percaya
+Anak cucunya pasti tidak akan meminta-minta
+Kar'na Allah menggenapi firman-Nya
+Tiada yang mustahil bagi orang percaya` },
+  { title: "Bagi Dia", tag: "Penyembahan", body: `Dia Yesus t'lah mati bagiku
+Dia Tuhan s'lamatkan jiwaku
+Bagi dia pujianku
+Tak dapat kubalas kasih-Nya
+
+Dia angkat 'ku jadi anak-Nya
+B'ri damai di dalam hidupku
+Bagi dia sembahku
+Hanya dia s'galanya bagiku
+
+Reff:
+Bagi dia segala pujian, hormat serta syukur
+Kekal selamanya
+Bagi dia segala pujian, hormat serta syukur
+S'lama-lamanya` },
+  { title: "Dia Girangkanku", tag: "Pujian", body: `Kumasuki gerbangnya dengan hati bersyukur
+Halamannya dengan pujian
+Ku tau hari ini harinya Tuhan
+Ku bersuka sbab dia girangkanku
+
+Dia girangkanku.. O.. Dia girangkanku
+Kubersuka sbab dia girangkanku
+Dia girangkanku.. O.. Dia girangkanku
+Kubersuka sbab dia girangkanku` },
+  { title: "Dia Lahir Untuk Kami", tag: "Pujian", body: `Dia lahir untuk kami, dia mati untuk kami
+Dia bangkit bagi kami semua
+Dia itu Tuhan kami, dia itu Allah kami
+Dia raja di atas s'gala raja
+
+Dia itu firman Allah yang turun ke bumi
+Dia jadi sama dengan manusia
+Dia Yesus sobat kami, dia Yesus Tuhan kami
+Sang penebus jurus'lamat dunia` },
+  { title: "El Shaddai", tag: "Penyembahan", body: `Tak usah ku takut, Allah menjagaku
+Tak usah ku bimbang, Yesus p'liharaku
+Tak usah ku susah, Roh Kudus hiburku
+Tak usah ku cemas, dia memberkatiku
+
+Reff:
+El Shaddai, El Shaddai, Allah maha kuasa
+Dia besar, dia besar, El Shaddai mulia
+El Shaddai, El Shaddai, Allah maha kuasa
+Berkat-Nya berlimpah, El Shaddai` },
+  { title: "Hatiku Percaya", tag: "Penyembahan", body: `Saat ku tak melihat jalanmu
+Saat ku tak mengerti rencanamu
+Namun tetap ku pegang janjimu
+Pengharapanku hanya padamu
+
+Saat ku tak melihat jalanmu
+Saat ku tak mengerti rencanamu
+Namun tetap ku pegang janjimu
+Pengharapanku hanya padamu
+
+Reff:
+Hatiku percaya, hatiku percaya
+Hatiku percaya, s'lalu ku percaya` },
+  { title: "Janji-Mu Seperti Fajar (Kunci A)", tag: "Penyembahan", body: `Ketika kuhadapi kehidupan ini
+Jalan mana yang harus kupilih
+Ku tahu ku tak mampu
+Ku tahu ku tak sanggup
+Hanya kau Tuhan tempat jawabanku
+
+Aku pun tahu ku tak pernah sendiri
+S'bab kau Allah yang menggendongku
+Tangan-Mu membelaiku
+Cinta-Mu memuaskanku
+Kau mengangkatku ke tempat yang tinggi
+
+Reff:
+Janji-Mu seperti fajar pagi hari
+Dan tiada pernah terlambat bersinar
+Cinta-Mu seperti sungai yang mengalir
+Dan ku tahu betapa dalam kasih-Mu` },
+  { title: "Karya Terbesar (Kunci A-B)", tag: "Penyembahan", body: `Kasih yang terindah
+Hati yang mulia
+Hanya kutemukan di dalam-Mu yesusku
+Pujian dari hatiku
+S'lalu di setiap waktuku
+Tiada pernah berubah kasihku
+
+Reff:
+Karya terbesar dalam hidupku
+Pengorbanan-Mu yang s'lamatkanku
+Engkaulah harta yang tak ternilai
+Yang kumiliki dan kuhargai
+Yesus engkau kukagumi` },
+  { title: "Kasih Allahku", tag: "Penyembahan", body: `Kasih allahku sungguh t'lah terbukti
+Ketika dia serahkan anak-Nya
+Kasih Allah mau berkorban bagi kau dan aku
+Tak ada kasih seperti kasih-Mu
+
+Bersyukur, bersyukur, bersyukurlah
+Bersyukur kar'na kasih setia-Mu
+Kusembah kusembah kusembah dan kusembah
+S'lama hidupku kusembah kau Tuhan` },
+  { title: "Kau Berfirman", tag: "Penyembahan", body: `Apapun yang terjadi dalam hidupku ini
+Tak pernah kuragukan kasih-Mu Tuhan
+Lewat gunung yang tinggi, dalam lembah yang curam
+Tak pernah kuragukan janji-Mu Tuhan
+
+Kau berfirman dan sembuhkanku
+Kau bersabda dan s'lamatkanku
+Tiada yang mustahil bagi-Mu
+Yesus ku percaya pada-Mu` },
+  { title: "Kaulah Harapan", tag: "Penyembahan", body: `Bukan dengan kekuatanku
+Ku dapat jalani hidupku
+Tanpa Tuhan yang di sampingku
+
+Ku tak mampu sendiri
+Engkaulah kuatku
+Yang menopangku
+
+Reff:
+Kupandang wajah-Mu dan berseru
+Pertolonganku datang dari-Mu
+Peganglah tanganku, jangan lepaskan
+Kaulah harapan dalam hidupku` },
+  { title: "Kaulah Segalanya", tag: "Penyembahan", body: `Kau Bapa yang mengasihiku
+Kuasamu memulihkanku
+Hati yang baru kau berikan
+Untuk ku dapat melihat
+Rencanamu indah bagiku
+Kau ada di s'tiap jalanku
+Hatiku haus dan lapar
+Akan engkau
+
+Reff:
+Kaulah segalanya di dalam hidupku
+Kerajaanmu kebenaranmu itu bagianku
+Mengasihimu memuliakanmu
+Bapa dan rajamu` },
+  { title: "Ku Dib'ri Kuasa", tag: "Pujian", body: `Ku dib'ri kuasa dari raja mulia
+Menaklukkan musuh di bawah kakiku
+Kupakai kuasa dari raja mulia
+Bila Allah ada bersamaku siapa jadi lawanku
+
+Sungguh besar kau tuhanku
+Engkau perisai hidupku
+Ku berdiri dengan iman
+Iman dalam Yesus Tuhan
+Kau yang memb'ri kemenangan
+Ku bersorak merayakan
+Terpujilah engkau raja s'gala raja` },
+  { title: "Ku Hidup Bagi-Mu", tag: "Penyembahan", body: `Yesus kau kebenaran
+Yang menyelamatkanku
+Kau memb'rikanku hidup dan pengharapan
+Ku ikut kehendak-Mu
+Ku perlu anug'rah-Mu
+Kunyatakan janjiku kepada-Mu
+
+Reff:
+Kalau ku hidup, ku hidup bagi-Mu
+Hatiku tetap, tetap menyembah-Mu
+Dunia tak bisa menjauhkanku dari kasih-Mu
+S'lama ku hidup, ku hidup bagi-Mu
+Mataku tetap, tetap memandang
+Dunia tak bisa menjauhkanku dari kasih-Mu` },
+  { title: "Ku Kan Bangkit", tag: "Pujian", body: `Mari kita semua umat pilihan Allah
+Dengarkan panggilan-Nya
+'tuk menggenapi firman-Nya
+Sekaranglah waktunya
+'tuk berdiri bagi bangsa ini
+Mari maju umat pemenang
+
+Ku kan bangkit nyatakan kemuliaan-Nya
+Ku kan bangkit nyatakan kebesaran-Nya
+Sampai setiap lutut bertelut
+Semua lidah mengaku
+Yesus Kristus dialah Tuhan
+Raja segala raja
+Dialah... Raja` },
+  { title: "Ku Masuk Ruang Maha Kudus", tag: "Penyembahan", body: `Ku masuk ruang maha kudus
+Dengan darah anak domba
+Ku masuk dengan hati tulus
+Menyembah yang maha kuasa
+
+Reff:
+Ku menyembah-Mu, ku sembah-Mu
+Ku menyembah-Mu, ku sembah-Mu
+S'bab nama-Mu kudus, kudus Tuhan
+S'bab nama-Mu kudus, kudus Tuhan` },
+  { title: "Ku Menang Ku Menang", tag: "Pujian", body: `Ku menang, ku menang, bersama Yesus Tuhan
+Ku menang, ku menang, di dalam peperangan
+Ku menang, ku menang, atas segala setan
+Haleluya, Haleluya ku menang
+
+Haleluya dia bangkit
+Haleluya dia hidup
+Haleluya dia naik
+Rohul kudus turun` },
+  { title: "Lebih dari Pemenang (Kunci B)", tag: "Pujian", body: `Lebih dari pemenang
+Dalam s'gala perkara
+Iblis t'lah dikalahkan
+Oleh kuasa darah-Nya
+Jika Allah di pihak kita
+Siapa dapat melawan
+Kita lebih dari pemenang
+
+Reff:
+Haleluya, kibarkanlah panji-Nya
+Yesus raja segala raja
+Haleluya bangkitlah gereja-Nya
+Kita lebih, lebih dari pemenang` },
+  { title: "Lingkupiku", tag: "Penyembahan", body: `Lingkupiku dengan sayap-Mu
+Naungiku dengan kuasa-Mu
+
+Reff:
+Di saat badai bergelora
+Ku akan terbang bersama-Mu
+Bapa kau raja atas s'mesta
+Ku tenang s'bab kau allahku` },
+  { title: "Mengejar Hadir-Mu", tag: "Penyembahan", body: `Dekat pada-Mu itu rinduku
+Setiap kataku kau pun menunggu
+Tak ku sangka kutemukan
+Satu kasih yang abadi
+
+Kini ku datang dan kubawa hidupku
+Memandang wajah-Mu
+Mengikuti kebaikan-Mu
+
+Mengejar hadir-Mu dalam hidupku
+Membawa sembahku
+Menyatakan kebesaran-Mu
+Mengejar hadir-Mu dalam hidupku` },
+  { title: "Menyenangkan-Mu", tag: "Penyembahan", body: `Tuhan ku mau menyenangkan-Mu
+Tuhan bentuklah hati ini
+Jadi bejana untuk hormat-Mu
+Cemerlang bagai emas murni
+
+Tuhan kuserahkan hatiku
+Semua kuberikan kepada-Mu
+Kuduskan hingga tulus selalu
+Agar aku menyenangkan-Mu
+
+Reff:
+Menyenangkan-Mu, senangkan-Mu
+Hanya itu kerinduanku
+Menyenangkan-Mu, senangkan-Mu
+Hanya itu kerinduanku` },
+  { title: "Muliakanlah", tag: "Penyembahan", body: `Muliakanlah, muliakanlah
+Tuhan Allah, Tuhan Allah mahatinggi
+Damai sejaht'ra turun ke bumi
+Bagi orang pengasihannya
+
+Muliakanlah Tuhan Allah
+Muliakanlah Tuhan Allah
+Damai sejaht'ra turun ke bumi
+Damai sejaht'ra turun ke bumi
+Bagi orang, bagi orang pengasihannya
+Bagi orang pengasihannya, pengasihannya
+
+Muliakanlah, muliakanlah
+Tuhan Allah, Tuhan Allah mahatinggi
+Damai sejaht'ra turun ke bumi
+Bagi orang pengasihannya
+Amin, amin, amin` },
+  { title: "Oleh Darah Anak Domba", tag: "Pujian", body: `Sekarang t'lah tiba kes'lamatan dan kuasa
+Dan pem'rintahan Allah kita, kuasa dia yang diurapi-Nya
+Kar'na t'lah dilemparkan-Nya para pendakwa kita
+
+Oleh darah anak domba
+Oleh kesaksian kita
+Iblis dikalahkan, kuasanya dihancurkan
+Oleh darah anak domba` },
+  { title: "Permata Hatiku", tag: "Penyembahan", body: `Dengan seg'nap hati dan jiwaku
+Ku datang pada-Mu dalam kerinduan
+Kasih-Mu yang sanggup mengubahku
+Dan menguatkanku dalam pengharapan
+
+Reff:
+Yesus engkaulah permata hatiku
+Dunia tak dapat menggantikan-Mu
+Kemuliaan-Mu tercurah bagiku
+Menjadikanku indah dan semakin indah bagi-Mu` },
+  { title: "Pertolongan-Mu (Kunci A)", tag: "Penyembahan", body: `Hatiku tenang berada dekat-Mu
+Kaulah jawaban hidupku
+Hatiku tenang berada dekat-Mu
+Kau yang p'lihara hidupku
+
+Reff:
+Pertolongan-Mu begitu ajaib
+Kau t'lah memikat hatiku
+Di saat aku tak sanggup lagi
+Di situ tangan-Mu bekerja
+
+Pertolongan-Mu begitu ajaib
+Kau t'lah memikat hatiku
+Kini mataku tertuju pada-Mu
+Kurasakan kasih-Mu Tuhan` },
+  { title: "Sambut Sang Raja", tag: "Pujian", body: `Mari kita sambut sang raja
+Mari kita puji nama-Nya
+Dia yang maha mulia, dia yang maha kuasa
+Yesus Yesus Yesus nama-Nya
+
+Puji Hosana, puji Hosana
+Puji Hosana mulia nama-Nya
+Puji Hosana, puji Hosana
+Puji Hosana mulia nama-Nya` },
+  { title: "Sejauh Timur dari Barat", tag: "Penyembahan", body: `Sejauh timur dari barat, engkau membuang dosaku
+Tiada kau ingat lagi pelanggaranku
+Jauh ke dalam tubir laut, kau melemparkan dosaku
+Tiada kau perhitungkan kesalahanku
+
+Betapa besar kasih pengampunan-Mu Tuhan
+Tak kau pandang hina hati yang hancur
+Ku berterima kasih kepada-Mu ya Tuhan
+Pengampunan yang kau beri pulihkanku` },
+  { title: "Seperti Rusa yang Haus", tag: "Penyembahan", body: `Seperti rusa yang haus
+Rindu aliran sungaimu
+Hatiku tak tahan menunggumu
+Bagai tanah gersang
+Menanti datangnya hujan
+Begitupun jiwaku Tuhan
+
+Reff:
+Hanya engkau pribadi
+Yang mengenal hatiku
+Tiada yang tersembunyi darimu
+Seluruh isi hatiku kau tahu
+Dan bawaku tuk lebih dekat lagi padamu
+Tinggal dalam indahnya dekapan kasihmu` },
+  { title: "Sungguh Indah Kau Tuhan", tag: "Penyembahan", body: `Ku cari wajahmu
+Temukan kasihmu
+Kau bukan Tuhan yang jauh dariku
+Kupanggil namamu
+Kudengar jawabmu
+Kau Tuhan yang s'lalu dengar seruan hatiku
+
+Sungguh indah kau Tuhan
+Penuh kasih dan sayang
+Kau tempat penghiburan
+Bagi setiap hati yang terluka
+
+Sungguh indah kau Tuhan
+Menara perlindungan
+Kau sumber kekuatan
+Bagi semua orang yang membutuhkan` },
+  { title: "Sungguh Ku Bangga Bapa (Kunci D)", tag: "Pujian", body: `Sungguh 'ku bangga Bapa
+Punya Allah seperti engkau
+Sungguh 'ku bangga Yesus
+Atas s'gala pengorbananmu
+
+Tak ingin aku hidup
+Lepas dari kasihmu
+Kasihmu menyelamatkan
+Dan b'ri 'ku pengharapan
+
+Kini 'ku persembahkan
+Apa yang aku miliki
+Memang tiada berarti
+Bila dibanding dengan kasih-Mu
+
+Namun 'ku ingin memb'ri
+Dengan sukacita dihati
+Kar'na 'ku tahu ini menyenangkan hati-Mu` },
+  { title: "Terpujilah Nama-Mu", tag: "Pujian", body: `Terpujilah nama-Mu Tuhan
+Kuat dan penuh kemuliaan
+Satu suara kami nyatakan
+Kebesaran-Mu tetap selamanya
+
+Terpujilah nama-Mu Tuhan
+Ajaib dan penuh keagungan
+Satu hati kami nyatakan
+Kerajaan-Mu kekal selamanya
+
+O-o-oh... O-o-oh
+Engkaulah raja atas dunia
+Yang menghancurkan kutuk dan membebaskan jiwa
+Kami bersorak bertepuk tangan
+Engkau Tuhan berjaya dan mem'rintah untuk s'lamanya` },
+  { title: "Tiada Ku Ragu Lagi", tag: "Pujian", body: `Tiada 'ku ragu lagi 'tuk mengikut-Mu Yesus
+Tiada 'ku ragu lagi 'tuk melayani-Mu
+Walau banyak rintangan dan badai pun menerjang
+Tiada 'ku ragu lagi untuk selamanya
+
+Yesus, Yesus sahabatku, penolong dalam hidupku
+'ku rindu semua orang mengenal-Mu
+Engkau jalan kebenaran dan memb'ri hidup yang kekal
+Bagi tiap orang yang percaya pada-Mu` },
+  { title: "Tiap Langkahku", tag: "Pujian", body: `Tiap langkahku, diatur oleh Tuhan
+Dan tangan kasihnya, memimpinku
+Di tengah badai dunia, menakutkan
+Hatiku tetap tenang teduh
+
+Tiap langkahku
+Ku tahu yang Tuhan pimpin
+Ke tempat tinggi ku dihantarnya
+Hingga sekali nanti aku tiba
+Di rumah Bapa, sorga yang baka
+
+Di waktu imanku mulai goyah
+Dan bila jalanku hampir sesat
+Kupandang tuhanku penebus dosaku
+Teguh sebab dia dekat
+
+Didalam Tuhan saja harapanku
+Sebab ditangannya, sejahtera
+Dibukanya, Yerussalem yang baru
+Kota Allah suci mulia` },
+  { title: "Tinggikan Diri-Mu", tag: "Penyembahan", body: `Ku bersyukur pada-Mu Tuhan
+Atas kasih-Mu
+Ku bermazmur bagi nama-Mu yang kudus
+S'bab engkau kebenaranku
+Pada-Mu ku percaya
+Betapa mulianya tuhanku
+Ku rindu menyatakan
+
+Reff:
+Tinggikan diri-Mu mengatasi langit
+Kebesaran-Mu Tuhan mengatasi bumi
+Tinggikan diri-Mu mengatasi langit
+Kemuliaan-Mu Tuhan mengatasi bumi` },
+  { title: "Tuhanlah Kekuatan dan Mazmurku", tag: "Pujian", body: `Tuhanlah kekuatan dan mazmurku
+Dia gunung batu dan kes'lamatanku
+Hanya padamu hatiku percaya
+Kaulah menara dan kota perlindungan
+
+Reff:
+Ku mau s'lalu bersyukur
+S'bab cintamu padaku
+Takkan pernah berubah
+Hatiku percaya
+Walau bumi bergoncang
+Gunung-gunung beranjak
+Namun kasih setiamu
+Tak pergi dariku` },
+  { title: "Tuhan Yesus Baik", tag: "Pujian", body: `Tiada berkesudahan kasih setia-Mu Tuhan
+S'lalu baru rahmat-Mu bagiku
+Hari berganti hari tetap 'ku lihat kasih-Mu
+Tak pernah berakhir di hidupku
+
+Tuhan Yesus baik, sungguh amat baik
+Untuk selama-lamanya Tuhan Yesus baik
+Tuhan Yesus baik, sungguh amat baik
+Untuk selama-lamanya Tuhan Yesus baik` },
+  { title: "Hidup Ini Adalah Kesempatan", tag: "Pujian", body: `Hidup ini adalah kesempatan
+Hidup ini untuk melayani Tuhan
+Jangan sia-siakan apa yang Tuhan beri
+Hidup ini harus jadi berkat
+
+Reff:
+Oh Tuhan pakailah hidupku
+Selagi aku masih kuat
+Bila saatnya nanti
+Ku tak berdaya lagi
+Hidup ini sudah jadi berkat` },
+  { title: "Kunyanyi Haleluya", tag: "Pujian", body: `Bapaku datang, menyembahmu disini
+Kupercaya Kau ada bagiku
+Bapaku datang, menyembahmu disini
+Kupercaya Kau ada bagiku
+
+Tak usah ku takut, sbab Kau besertaku
+Tak usah ku bimbang, Kau di dalamku
+Tak usah ku cemas, Kau penghiburku
+Saat ku lemah, Kau kuatku
+
+Kunyanyi haleluya
+Kunyanyi haleluya
+Sungguh Kau hebat
+Ajaib perkasa perbuatanmu (dihidupku)` },
+  { title: "Satu-Satunya Yang Kuandalkan", tag: "Penyembahan", body: `Engkau Tuhan yang setia
+Waktu-Mu selalu yang terbaik
+Engkau Tuhan sandaranku
+Dan ku hanya 'kan berharap pada-Mu
+
+Reff:
+Satu-satunya yang ku andalkan
+Satu-satunya yang kupercaya
+Engkau sumber kekuatan
+Sumber pengharapan
+Sumber kedamaian` },
+  { title: "Satu-Satunya Yang Kuandalkan (Lanjutan)", tag: "Penyembahan", body: `Satu-satunya yang kuandalkan
+Satu-satunya yang kupercaya
+Engkau Tuhan memberkati
+Tuhan penyembuhku
+Tuhan pemulihku` },
+  { title: "Arti Kehadiran-Mu", tag: "Penyembahan", body: `Jalan-Mu tak terselami oleh setiap hati kami
+Namun satu hal yang kupercaya ada rencana yang indah
+Tiada terduga kasih-Mu heran besar bagiku
+Arti kehadiran-Mu slalu nyata didalam hidupku
+
+Reff:
+Penyertaan-Mu sempurna rancangan-Mu pun dalam
+Aman dan sejahtera walau di tengah badai
+Inginku slalu bersama rasakan keindahan
+Arti kehadiran-Mu Tuhan` },
+  { title: "Bapa Engkau Sungguh Baik", tag: "Pujian & Penyembahan", body: `Bapa Engkau sungguh baik
+Kasih-Mu melimpah di hidupku
+Bapaku berterima kasih
+Berkat-Mu hari ini yang Kau sediakan bagiku
+
+Ku naikkan syukurku buat hari yang Kau b'ri
+Tak habis-habisnya kasih dan rahmat-Mu
+Selalu baru dan tak pernah terlambat pertolongan-Mu
+Besar setia-Mu di sepanjang hidupku` },
+  { title: "Seperti Rusa Rindu Sungai-Mu", tag: "Penyembahan", body: `Seperti rusa rindu sungai-Mu
+Jiwaku rindu Engkau
+Kaulah Tuhan hasrat hatiku
+Ku rindu menyembah-Mu
+
+Kaulah kekuatan dan perisaiku
+Kepada-Mu rohku berserah
+Kaulah Tuhan hasrat hatiku
+Ku rindu menyembah-Mu
+
+Reff:
+Yesus.. Yesus..
+Kau berarti bagiku..
+Yesus.. Yesus..
+Kau segalanya bagiku
+Kau segalanya bagiku
+Kau segalanya... bagiku..` },
+  { title: "S'perti Rusa yang Haus", tag: "Penyembahan", body: `S'perti rusa yang haus
+Rindu aliran sungai-Mu
+Hatiku tak tahan...
+Menunggu-Mu...
+Bagai tanah gersang
+Menanti datangnya hujan
+Begitupun jiwaku
+Tuhan.....
+
+Reff:
+Hanya Engkau...
+Pribadi yang mengenal hatiku..
+Tiada yang tersembunyi bagi-Mu..
+S'luruh isi hatiku Kau tahu...
+Dan bawaku...
+Tuk lebih dekat lagi
+Pada-Mu
+Tinggal dalam indahnya dekapan
+Kasih-Mu...` },
+  { title: "Ku Mau Cinta Yesus", tag: "Pujian & Penyembahan", body: `Ku mau cinta Yesus selamanya
+Ku mau cinta Yesus selamanya
+Meskipun badai silih berganti
+Dalam hidupku
+Ku tetap cinta Yesus selamanya
+
+Ya Abba, Bapa ini aku anak-Mu
+Layakkanlah seluruh hidupku
+Ya Abba, Bapa ini aku anak-Mu
+Pakailah sesuai dengan rencana-Mu` }
+];
+
+
+/* ---------------- Tabs ---------------- */
+const tabButtons = document.querySelectorAll('nav.tabs button');
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---------------- Mystery rendering ---------------- */
+let currentMysteryKey = 'gembira';
+let currentDecade = 0;
+
+function renderBeads(){
+  const beads = document.getElementById('beads');
+  beads.innerHTML = '';
+  for(let i=0;i<5;i++){
+    const b = document.createElement('div');
+    b.className = 'bead' + (i<=currentDecade ? ' done':'');
+    b.addEventListener('click', ()=>{ currentDecade = i; renderMystery(); });
+    beads.appendChild(b);
+  }
+}
+
+function renderMystery(){
+  const m = mysteries[currentMysteryKey];
+  document.getElementById('mystery-days-label').textContent = m.days;
+  renderBeads();
+  const container = document.getElementById('mystery-items');
+  const item = m.items[currentDecade];
+  container.innerHTML = `
+    <div class="prayer-card mystery-item active">
+      <h3>${item.title}</h3>
+      <p class="scripture">${item.scripture}</p>
+      <p>${item.prayer}</p>
+    </div>`;
+  document.getElementById('prev-decade').disabled = currentDecade === 0;
+  document.getElementById('next-decade').disabled = currentDecade === 4;
+}
+
+document.querySelectorAll('.mystery-tabs button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.mystery-tabs button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMysteryKey = btn.dataset.mystery;
+    currentDecade = 0;
+    renderMystery();
+  });
+});
+
+document.getElementById('prev-decade').addEventListener('click', ()=>{
+  if(currentDecade>0){ currentDecade--; renderMystery(); }
+});
+document.getElementById('next-decade').addEventListener('click', ()=>{
+  if(currentDecade<4){ currentDecade++; renderMystery(); }
+});
+
+/* ---------------- Hymns ---------------- */
+const hymnGroups = [
+  { label: "Lagu Rosario & Tradisional", items: hymnsRosario },
+  { label: "Pujian & Penyembahan", items: hymnsPujian }
+];
+
+const hymnGroupsContainer = document.getElementById('hymn-groups');
+const hymnEmptyMsg = document.getElementById('hymn-empty');
+
+function renderHymns(filter){
+  const q = (filter || '').trim().toLowerCase();
+  hymnGroupsContainer.innerHTML = '';
+  let totalShown = 0;
+
+  hymnGroups.forEach(group=>{
+    const filtered = q
+      ? group.items.filter(h => h.title.toLowerCase().includes(q))
+      : group.items;
+    if(filtered.length === 0) return;
+    totalShown += filtered.length;
+
+    const h3 = document.createElement('h3');
+    h3.className = 'hymn-group-title';
+    h3.textContent = group.label;
+    hymnGroupsContainer.appendChild(h3);
+
+    filtered.forEach(h=>{
+      const d = document.createElement('details');
+      d.className = 'hymn';
+      const tagHtml = h.tag ? `<span class="hymn-tag">${h.tag}</span>` : '';
+      d.innerHTML = `<summary><span>${h.title}${tagHtml}</span></summary><div class="hymn-body">${h.body}</div>`;
+      hymnGroupsContainer.appendChild(d);
+    });
+  });
+
+  hymnEmptyMsg.style.display = totalShown === 0 ? 'block' : 'none';
+}
+
+renderHymns('');
+document.getElementById('hymn-search').addEventListener('input', (e)=>{
+  renderHymns(e.target.value);
+});
+
+/* ---------------- Today banner ---------------- */
+const dayNames = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+function findTodayMystery(dayNum){
+  for(const key in mysteries){
+    if(mysteries[key].dayNums.includes(dayNum)) return key;
+  }
+  return 'gembira';
+}
+const today = new Date();
+const dayNum = today.getDay();
+const todayKey = findTodayMystery(dayNum);
+document.getElementById('today-label').textContent = `Hari ini, ${dayNames[dayNum]}`;
+document.getElementById('today-desc').textContent = mysteries[todayKey].label;
+document.getElementById('today-btn').addEventListener('click', ()=>{
+  tabButtons.forEach(b=>b.classList.remove('active'));
+  document.querySelector('nav.tabs button[data-tab="peristiwa"]').classList.add('active');
+  document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-peristiwa').classList.add('active');
+
+  document.querySelectorAll('.mystery-tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.mystery-tabs button[data-mystery="${todayKey}"]`).classList.add('active');
+  currentMysteryKey = todayKey;
+  currentDecade = 0;
+  renderMystery();
+});
+
+/* init */
+renderMystery();
+
+/* ---------------- Theme toggle ---------------- */
+const themeToggle = document.getElementById('theme-toggle');
+let isDark = false;
+themeToggle.addEventListener('click', ()=>{
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+});
+</script>
+</body>
+</html>
